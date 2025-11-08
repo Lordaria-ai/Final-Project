@@ -20,12 +20,7 @@ def confirm_phone(phone):
     return phone.isdigit() and len(phone) == 10
 def confirm_pin(pin):
     return pin.isdigit() and len(pin) == 4
-def transfer_fee(amount):
-    fee = 0.0075 * amount
-    return min(fee, 15.00)
-def withdrawal_fee(amount):
-    fee = 0.01 * amount
-    return min(fee, 20.00)
+
 
 #MAIN MENU
 def login():
@@ -50,3 +45,29 @@ def login():
                 create_account()
             else:
                 print("Please try loggin in again.")
+    return
+
+def create_account(): 
+    while True:
+        phone =input("Enter a new phone number (10 digits): ")
+        if confirm_phone(phone):
+            if phone in user_database:
+                print("Phone number already exists. Please try again.")
+            else:
+                break
+        else:
+            print("Invalid phone number. Please try again.")
+            while True:
+                pin = input("Set a 4-digit PIN for your account: ")
+                if not confirm_pin(pin):
+                    print("PIN must be 4 digits. Please try again.")
+                    continue
+                confirm_pin = input("confirm your PIN: ")
+                if pin != confirm_pin:
+                    print("PINs do not match. Please try again.")
+                    continue
+                break
+    
+    user_database[phone] = {"pin": pin, "balance": 0.00}
+    print(f"Account created successfully for {phone}. You can log in now.")
+    return
