@@ -54,6 +54,7 @@ create_account()
 def login():
     global current_user_phone
     print("\n---------WELCOME TO NOLAP PAY----------")
+    print("\n--------------LOGIN PAGE---------------")
     while True:
         phone = input("Enter your phone number(10 digits): ")
         if phone in user_database:
