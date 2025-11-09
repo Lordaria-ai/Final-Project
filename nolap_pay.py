@@ -21,7 +21,62 @@ def confirm_phone(phone):
     return phone.isdigit() and len(phone) == 10
 def confirm_pin(pin):
     return pin.isdigit() and len(pin) == 4
+def transfer_fee(amount):
+    fee = 0.0075 * amount
+    return min(fee, 15.00)
+def withdrawal_fee(amount):
+    fee = 0.01 * amount
+    return min(fee, 20.00)
 
+def transfer_money():
+    global user_database
+    print("\n-----TRANSFER MONEY-----")
+    sender_phone = current_user_phone
+    while True:
+        recipient_phone = input("Enter the recipient's phone number (10 digits): ")
+        if not confirm_phone(recipient_phone):
+            print("Invalid phone number or number format (Must be exactly 10 digits). Please try again.")
+            continue
+        if recipient_phone == sender_phone:
+            print("You cannot transfer money to yourself. Please enter a different phone number to continue.")
+            continue
+        if recipient_phone not in user_database:
+            print("The receiver or recipient is not a registered NOLAP PAY user. \n Please try again.")
+            return
+        break 
+    while True:
+        try:
+            amount = float(input("Enter the amount to transfer: GHS "))
+            if amount <= 0:
+                print("Amount must be greater than zero. Please try again.")
+                continue
+            break
+        except ValueError:
+            print("Invalid amount. Please enter a numeric value.")
+    reference = input("Enter a reference for the transfer (e.g'Food'): ")
+    fee = transfer_money(amount)
+    total_deduction = amount + fee
+    print("\n----------CONFIRMATION---------")
+    print(f"Transfer GHS {amount} to {recipient_phone} for '{reference}'.")
+    print(f"Fee: GHS {fee}. Total deduction: GHS {total_deduction}.")
+    while True:
+        pin_confirmation = input("Enter your 4 digits PIN: ")
+        if pin_confirmation != user_database[sender_phone]["pin"]:
+            print("Incorrect PIN. Transaction cancelled.")
+            return
+        if total_deduction > user_database[sender_phone]["balance"]:
+            print("Insufficient balance. Transaction canelled.")
+            return
+        break
+    user_database[sender_phone]["balance"] -= total_deduction
+    user_database[recipient_phone]["balance"] += amount
+    print("\n Transfer successful!")
+    print(f"You transferred GHS {amount} to {recipient_phone}.")
+    print(f'Yor new balance is GHS: {user_database[sender_phone]["balance"]}.')
+
+
+
+#CREATE ACCOUNT
 def create_account():
     global user_database
     print("\n-----CREATE A NEW ACCOUNT-----")
@@ -48,7 +103,6 @@ def create_account():
         user_database[phone] = {"pin": pin, "balance": 0.00}
         print(f"Account created successfully for {phone}. You can log in now.")
         return 
-create_account()
 
 #MAIN MENU
 def login():
