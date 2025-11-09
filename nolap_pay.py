@@ -101,6 +101,30 @@ def buy_airtime():
     print(f"You have succeffully purchased GHS {amount} airtime for yourself.")
     print("\nAirtime purchase successful!")
 
+def withdrawal_and_deposit():
+    global user_database
+    print("\n----------WITHDRAW & DEPOSIT---------")
+    while True:
+        print("1. Withdraw Cash")
+        print("2. Deposit")
+        print("0. Main Menu")
+        choice = input("Enter your choice: ")
+        if choice == "0":
+            return
+        elif choice == "1":
+            try:
+                amount = float(input("Enter amount you want to withdraw: GHS "))
+                if amount <= 0:
+                    print("Amount must be greater than Zero. Please try again.")
+                    continue
+                break
+            except ValueError:
+                print("Invalid amount or number format. Please try again.")
+    fee = withdrawal_fee(amount)
+    total_deduction = amount + fee
+    print(f"\nWithdraw GHS {amount}. Fee: GHS {fee}. Total: GHS {total_deduction}")
+
+   
 
         
 
