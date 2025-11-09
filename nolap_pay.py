@@ -60,8 +60,8 @@ def transfer_money():
     print(f"Transfer GHS {amount} to {recipient_phone} for '{reference}'.")
     print(f"Fee: GHS {fee}. Total deduction: GHS {total_deduction}.")
     while True:
-        pin_confirmation = input("Enter your 4 digits PIN: ")
-        if pin_confirmation != user_database[sender_phone]["pin"]:
+        confirm_pin = input("Enter your 4 digits PIN: ")
+        if confirm_pin != user_database[sender_phone]["pin"]:
             print("Incorrect PIN. Transaction cancelled.")
             return
         if total_deduction > user_database[sender_phone]["balance"]:
@@ -86,6 +86,22 @@ def buy_airtime():
             break
         except ValueError:
             print("Invalid amount. Please enter a numeric value.")
+        print("\n----------CONFIRMATION-----------")
+        print(f"Buy GHS {amount} airtime for yourself ({current_user_phone}).")
+    while True:
+        confirm_pin = input("Enter your 4-digit PIN: ")
+        if confirm_pin != user_database[current_user_phone]["pin"]:
+            print("Incorrect PIN. Transaction cancelled.")
+            return
+        if amount > user_database[current_user_phone]["balance"]:
+            print("INSUFFICIENT BALANCE. TRASACTION CANCELLED.")
+            return
+        break
+    user_database[current_user_phone]["balance"] -= amount
+    print(f"You have succeffully purchased GHS {amount} airtime for yourself.")
+    print("\nAirtime purchase successful!")
+
+
         
 
 #CREATE ACCOUNT
