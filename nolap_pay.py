@@ -74,7 +74,19 @@ def transfer_money():
     print(f"You transferred GHS {amount} to {recipient_phone}.")
     print(f'Yor new balance is GHS: {user_database[sender_phone]["balance"]}.')
 
-
+def buy_airtime():
+    global user_database
+    print("\n-----BUY AIRTIME (SELF)-----")
+    while True:
+        try:
+            amount = float(input("Enter the amount of airtime you want to buy: GHS"))
+            if amount <= 0:
+                print("Amount must be greater than Zero. Please try again.")
+                continue
+            break
+        except ValueError:
+            print("Invalid amount. Please enter a numeric value.")
+        
 
 #CREATE ACCOUNT
 def create_account():
@@ -102,7 +114,9 @@ def create_account():
     
         user_database[phone] = {"pin": pin, "balance": 0.00}
         print(f"Account created successfully for {phone}. You can log in now.")
+        login()
         return 
+
 
 #MAIN MENU
 def login():
