@@ -113,31 +113,36 @@ def withdrawal_and_deposit():
         if choice == "0":
             return
         elif choice == "1":
-            try:
-                amount = float(input("Enter amount you want to withdraw: GHS "))
-                if amount <= 0:
-                    print("Amount must be greater than Zero. Please try again.")
-                    continue
-                break
-            except ValueError:
-                print("Invalid amount or number format. Please try again.")
-    fee = withdrawal_fee(amount)
-    total_deduction = amount + fee
-    print("\n----------CONFIRMATION-----------")
-    print(f"\nWithdraw GHS {amount}. Fee: GHS {fee}. Total: GHS {total_deduction}")
-    while True:
-        pin_confirmation = input("Enter your PIN: ")
-        if pin_confirmation != user_database[current_user_phone]["pin"]:
-            print("Incorrect PIN. WITHDRAWAL CANCELLED!")
-            return
-        if total_deduction > user_database[current_user_phone]["balance"]:
-            print("Iusufficient funds. WITHDRAWAL CANCELLED!")
-            return
-        break
-    user_database[current_user_phone]["balance"] -= total_deduction
-    token = str(random.randint(100000, 999999))
+            while True:
+                try:
+                    amount = float(input("Enter amount you want to withdraw: GHS "))
+                    if amount <= 0:
+                        print("Amount must be greater than Zero. Please try again.")
+                        continue
+                    break
+                except ValueError:
+                    print("Invalid amount or number format. Please try again.")
+            fee = withdrawal_fee(amount)
+            total_deduction = amount + fee
+            print("\n----------CONFIRMATION-----------")
+            print(f"\nWithdraw GHS {amount}. Fee: GHS {fee}. Total: GHS {total_deduction}")
+            pin_confirmation = input("Enter your PIN: ")
+            if pin_confirmation != user_database[current_user_phone]["pin"]:
+                print("Incorrect PIN. WITHDRAWAL CANCELLED!")
+                return
+            if total_deduction > user_database[current_user_phone]["balance"]:
+                print("Iusufficient funds. WITHDRAWAL CANCELLED!")
+                return
+            user_database[current_user_phone]["balance"] -= total_deduction
+            token = str(random.randint(100000, 999999))
 
-    print("\n======")
+            print("\n======WITHDRAWAL SUCCESSFUL======")
+            print(f"Withdrawal token: {token}")
+            print(f"You have succefully withdrawn: GHS {total_deduction} from your account.")
+            print(f"Your new balance  is: GHS {user_database[current_user_phone]["balance"]}")
+
+
+
         
 
 #CREATE ACCOUNT
