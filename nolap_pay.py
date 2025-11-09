@@ -142,6 +142,18 @@ def withdrawal_and_deposit():
             print(f"Your new balance  is: GHS {user_database[current_user_phone]["balance"]}")
 
 
+        elif choice == "2":
+            while True:
+                try:
+                    amount = float(input("Enter amount you want to deposit into your account: GHS "))
+                    if amount <= 0:
+                        print("Amount must be greater than Zero. PLease try again.")
+                        continue
+                    break
+                except ValueError:
+                    print("Invalid amount or number format. Please try again.")
+            
+
 
         
 
