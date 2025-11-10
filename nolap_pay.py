@@ -164,7 +164,18 @@ def withdrawal_and_deposit():
                         print("Invalid choice. Please try again.")
 
 
-
+def check_balance():
+    global user_database
+    user_phone = current_user_phone
+    print("-----------CHECK BALANCE-----------")
+    balance = user_database[user]["balance"]
+    pin_confirmation = input("Enter your account PIN: ")
+    if pin_confirmation != user_database[user_phone]["pin"]:
+        print("Incorrect PIN. BALANCE CHECK FAILED!")
+        return
+    else:
+        print(f"Your available balance is: GHS {balance}.")
+        
             
 
 
