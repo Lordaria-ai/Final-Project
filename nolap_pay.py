@@ -175,7 +175,29 @@ def check_balance():
         return
     else:
         print(f"Your available balance is: GHS {balance}.")
-        
+
+
+def change_pin():
+    global user_database
+    user = current_user_database
+    print("----------CHANGE PIN-----------")
+    old_pin = input("Enter your current PIN: ")
+    if old_pin != user_database[user]["pin"]:
+        print("Incorrect PIN. PIN CHANGE CANCELLED!")
+        return
+    while True:
+        new_pin = input("Enter the New PIN you want to use: ")
+        if not confirm_pin(new_pin):
+            print("New PIN must be 4-digits. Please try again.")
+            continue
+        confirm_new_pin = input("Confirm your New PIN: ")
+        if confirm_new_pin != new_pin:
+            print("PIN does not match. Please try again.")
+            continue
+        break
+    user_database[user]["pin"] = new_pin
+    print("\n======PIN CHANGE SUCCESSFUL======")
+    print("Your new PIN has been upgraded.")        
             
 
 
