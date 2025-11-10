@@ -1,6 +1,3 @@
-
----
-
 ````markdown
 # 💳 NOLAP PAY — Mobile Money Simulation System (Python)
 
