@@ -50,3 +50,13 @@ It lets users create accounts, log in, send money, withdraw or deposit cash, buy
 
 ---
 
+## 💵 Fees
+
+| Type | Rate | Max Fee |
+|------|------|----------|
+| Transfer | 0.75% | GHS 15.00 |
+| Withdrawal | 1% | GHS 20.00 |
+| Deposit | Free | — |
+
+---
+
