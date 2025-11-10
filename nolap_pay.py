@@ -104,6 +104,7 @@ def buy_airtime():
 
 def withdrawal_and_deposit():
     global user_database
+    user_phone = current_user_phone
     print("\n----------WITHDRAW & DEPOSIT---------")
     while True:
         print("1. Withdraw Cash")
@@ -127,19 +128,19 @@ def withdrawal_and_deposit():
             print("\n----------CONFIRMATION-----------")
             print(f"\nWithdraw GHS {amount}. Fee: GHS {fee}. Total: GHS {total_deduction}")
             pin_confirmation = input("Enter your PIN: ")
-            if pin_confirmation != user_database[current_user_phone]["pin"]:
+            if pin_confirmation != user_database[user_phone]["pin"]:
                 print("Incorrect PIN. WITHDRAWAL CANCELLED!")
                 return
-            if total_deduction > user_database[current_user_phone]["balance"]:
+            if total_deduction > user_database[user_phone]["balance"]:
                 print("Iusufficient funds. WITHDRAWAL CANCELLED!")
                 return
-            user_database[current_user_phone]["balance"] -= total_deduction
+            user_database[user_phone]["balance"] -= total_deduction
             token = str(random.randint(100000, 999999))
 
             print("\n======WITHDRAWAL SUCCESSFUL======")
             print(f"Withdrawal token: {token}")
             print(f"You have succefully withdrawn: GHS {total_deduction} from your account.")
-            print(f"Your new balance  is: GHS {user_database[current_user_phone]["balance"]}")
+            print(f"Your new balance  is: GHS {user_database[user_phone]["balance"]}")
 
 
         elif choice == "2":
@@ -152,6 +153,18 @@ def withdrawal_and_deposit():
                     break
                 except ValueError:
                     print("Invalid amount or number format. Please try again.")
+            print("-------------CONFIRMATION-------------")
+            print(f"\nDeposit GHS {amount} into your account.")
+            user_balance[user_phone]["balance"] += amount
+            print("\n=======DEPOSIT SUCCESSFUL=======")
+            print(f"You have successfully deposited GHS {amount} into your account.")
+            print(f"Your new balance is: GHS {user_database[user_phone]["balance"]}.")
+            return
+                    else:
+                        print("Invalid choice. Please try again.")
+
+
+
             
 
 
