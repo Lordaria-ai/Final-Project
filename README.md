@@ -5,3 +5,33 @@ It lets users create accounts, log in, send money, withdraw or deposit cash, buy
 
 ---
 
+## ⚡ What It Can Do
+
+### 🔐 Login & Account Creation
+- Create a new account if you’re not registered.
+- Login securely using a 4-digit PIN.
+- Only accepts valid 10-digit phone numbers.
+
+### 💸 Send Money
+- Transfer money to other registered users.
+- Small transaction fee (0.75% capped at GHS 15).
+- Confirms PIN before completing the transfer.
+
+### ☎️ Buy Airtime
+- Buy airtime for your own number easily.
+- Checks your balance before confirming.
+
+### 💰 Withdraw or Deposit
+- Withdraw cash (1% fee capped at GHS 20).
+- Deposit any amount into your account.
+- Gives you a random token when withdrawing.
+
+### 📊 Check Balance
+- View your account balance securely.
+
+### 🔄 Change PIN
+- Change your PIN anytime after confirming your old one.
+
+---
+
+
