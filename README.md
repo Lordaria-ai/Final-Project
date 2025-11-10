@@ -84,8 +84,8 @@ To get this project running on your computer:
 
 ### Step 1: Clone this repository
 ```bash
-git clone https://github.com/lordaria-ai/NOLAP-PAY.git
-cd NOLAP-PAY
+git clone https://github.com/Lordaria-ai/Final-Project.git
+cd Final-Project
 ````
 
 ### Step 2: Run the Python file
@@ -124,7 +124,7 @@ Login successful, Welcome, 0543402157!
 
 **Lordaria Etornam Azumah**
 Final Bootcamp Project — Python Programming
-GitHub: [https://github.com/lordaria-ai](https://github.com/lordaria-ai)
+GitHub: [https://github.com/Lordaria-ai](https://github.com/Lordaria-ai)
 
 ---
 
