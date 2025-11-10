@@ -1,3 +1,7 @@
+
+---
+
+````markdown
 # 💳 NOLAP PAY — Mobile Money Simulation System (Python)
 
 This is my final bootcamp project — **NOLAP PAY**, a simple mobile money system built with Python.  
@@ -75,26 +79,21 @@ It lets users create accounts, log in, send money, withdraw or deposit cash, buy
 
 ---
 
-
 ## ▶️ How to Run
 
 1. Clone this project:
    ```bash
    git clone https://github.com/<lordaria-ai>/NOLAP-PAY.git
    cd NOLAP-PAY
-
-
 ````
 
-### Step 2: Run the Python file
+2. Run the Python file:
 
-```bash
-python nolap_pay.py
-```
+   ```bash
+   python nolap_pay.py
+   ```
 
-### Step 3: Follow the on-screen instructions
-
-You’ll be able to log in, create accounts, transfer money, buy airtime, check balances, and more.
+3. Follow the instructions on screen.
 
 ---
 
@@ -120,7 +119,7 @@ Login successful, Welcome, 0543402157!
 
 ## 👩🏽‍💻 Author
 
-**Lordaria Etornam Azumah**
+**Lordaria Azumah**
 Final Bootcamp Project — Python Programming
 GitHub: [https://github.com/<lordaria-ai>](https://github.com/<lordaria-ai>)
 
@@ -137,8 +136,6 @@ You can use or modify it for learning purposes.
 
 This project was created to show my understanding of Python — especially using functions, loops, conditionals, and data structures to build something real and useful.
 
-````
-
 ---
 
 ### ✅ What to Do Next:
@@ -152,6 +149,4 @@ This project was created to show my understanding of Python — especially using
    git add README.md
    git commit -m "Added project README"
    git push
-````
-
 
