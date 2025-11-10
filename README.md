@@ -84,7 +84,7 @@ To get this project running on your computer:
 
 ### Step 1: Clone this repository
 ```bash
-git clone https://github.com/<your-username>/NOLAP-PAY.git
+git clone https://github.com/lordaria-ai/NOLAP-PAY.git
 cd NOLAP-PAY
 ````
 
@@ -122,9 +122,9 @@ Login successful, Welcome, 0543402157!
 
 ## 👩🏽‍💻 Author
 
-**Lordaria Azumah**
+**Lordaria Etornam Azumah**
 Final Bootcamp Project — Python Programming
-GitHub: [https://github.com/<your-username>](https://github.com/<your-username>)
+GitHub: [https://github.com/lordaria-ai](https://github.com/lordaria-ai)
 
 ---
 
@@ -146,7 +146,7 @@ This project was created to show my understanding of Python — especially using
 1. Open your **project folder** in VS Code.  
 2. Create a new file called **`README.md`**.  
 3. Paste **everything above** into it.  
-4. Replace `<your-username>` with your actual GitHub username.  
+4. Replace `lordaria-ai` with your actual GitHub username.  
 5. Save the file.  
 6. Commit and push to GitHub:
    ```bash
@@ -155,4 +155,3 @@ This project was created to show my understanding of Python — especially using
    git push
 ````
 
-Would you like me to write a short **GitHub project description + tags** (for your repo “About” section) too? It’ll make your project look more polished when people visit your repo.
