@@ -55,25 +55,25 @@ def transfer_money():
         except ValueError:
             print("Invalid amount. Please enter a numeric value.")
     reference = input("Enter a reference for the transfer (e.g'Food'): ")
-    fee = transfer_money(amount)
+    fee = transfer_fee(amount)
     total_deduction = amount + fee
+    if total_deduction > user_database[sender_phone]["balance"]:
+        print("INSUFFICIENT BALANCE. TRANSACTION CANCELLED.")
+        return
     print("\n----------CONFIRMATION---------")
     print(f"Transfer GHS {amount} to {recipient_phone} for '{reference}'.")
     print(f"Fee: GHS {fee}. Total deduction: GHS {total_deduction}.")
     while True:
-        confirm_pin = input("Enter your 4 digits PIN: ")
+        confirm_pin = getpass.getpass("Enter your 4 digits PIN: ")
         if confirm_pin != user_database[sender_phone]["pin"]:
-            print("Incorrect PIN. Transaction cancelled.")
-            return
-        if total_deduction > user_database[sender_phone]["balance"]:
-            print("Insufficient balance. Transaction canelled.")
+            print("INCORRECT PIN. TRANSACTION CACELLED.")
             return
         break
     user_database[sender_phone]["balance"] -= total_deduction
     user_database[recipient_phone]["balance"] += amount
-    print("\n Transfer successful!")
+    print("\n TRANSFER SUCCESFUL!")
     print(f"You transferred GHS {amount} to {recipient_phone}.")
-    print(f'Yor new balance is GHS: {user_database[sender_phone]["balance"]}.')
+    print(f'Your new balance is GHS: {user_database[sender_phone]["balance"]}.')
 
 def buy_airtime():
     global user_database
@@ -87,20 +87,21 @@ def buy_airtime():
             break
         except ValueError:
             print("Invalid amount. Please enter a numeric value.")
-        print("\n----------CONFIRMATION-----------")
-        print(f"Buy GHS {amount} airtime for yourself ({current_user_phone}).")
-    while True:
-        confirm_pin = input("Enter your 4-digit PIN: ")
-        if confirm_pin != user_database[current_user_phone]["pin"]:
-            print("Incorrect PIN. Transaction cancelled.")
-            return
         if amount > user_database[current_user_phone]["balance"]:
             print("INSUFFICIENT BALANCE. TRASACTION CANCELLED.")
             return
+        print("\n----------CONFIRMATION-----------")
+        print(f"Buy GHS {amount} airtime for yourself ({current_user_phone}).")
+    while True:
+        confirm_pin = getpass.getpass("Enter your 4-digit PIN: ")
+        if confirm_pin != user_database[current_user_phone]["pin"]:
+            print("INCORRECT PIN. TRANSACTION CANCELLED.")
+            return
         break
     user_database[current_user_phone]["balance"] -= amount
+    print("AIRTIME PURCHASE SUCCESSFUL!")
     print(f"You have succeffully purchased GHS {amount} airtime for yourself.")
-    print("\nAirtime purchase successful!")
+    print(f"Your new balance is: GHS {amount}")
 
 def withdrawal_and_deposit():
     global user_database
@@ -113,7 +114,9 @@ def withdrawal_and_deposit():
         choice = input("Enter your choice: ")
         if choice == "0":
             return
+#WITHDRAWAL
         elif choice == "1":
+            print("\n----------WITHDRAWAL----------")
             while True:
                 try:
                     amount = float(input("Enter amount you want to withdraw: GHS "))
@@ -127,7 +130,7 @@ def withdrawal_and_deposit():
             total_deduction = amount + fee
             print("\n----------CONFIRMATION-----------")
             print(f"\nWithdraw GHS {amount}. Fee: GHS {fee}. Total: GHS {total_deduction}")
-            pin_confirmation = input("Enter your PIN: ")
+            pin_confirmation = getpass.getpass("Enter your PIN: ")
             if pin_confirmation != user_database[user_phone]["pin"]:
                 print("Incorrect PIN. WITHDRAWAL CANCELLED!")
                 return
@@ -142,8 +145,9 @@ def withdrawal_and_deposit():
             print(f"You have succefully withdrawn: GHS {total_deduction} from your account.")
             print(f"Your new balance  is: GHS {user_database[user_phone]["balance"]}")
 
-
+#DEPOSIT
         elif choice == "2":
+            print("\n----------DEPOSIT----------")
             while True:
                 try:
                     amount = float(input("Enter amount you want to deposit into your account: GHS "))
@@ -153,35 +157,36 @@ def withdrawal_and_deposit():
                     break
                 except ValueError:
                     print("Invalid amount or number format. Please try again.")
-            print("-------------CONFIRMATION-------------")
-            print(f"\nDeposit GHS {amount} into your account.")
-            user_phone[user_phone]["balance"] += amount
+            print("\n-------------CONFIRMATION-------------")
+            print(f"Deposit GHS {amount} into your account.")
+            user_database[user_phone]["balance"] += amount
             print("\n=======DEPOSIT SUCCESSFUL=======")
             print(f"You have successfully deposited GHS {amount} into your account.")
             print(f"Your new balance is: GHS {user_database[user_phone]["balance"]}.")
+            withdrawal_and_deposit()
             return
         else:
             print("Invalid choice. Please try again.")
 
-
+#BALANCE CHECK
 def check_balance():
     global user_database
     user_phone = current_user_phone
     print("-----------CHECK BALANCE-----------")
     balance = user_database[user_phone]["balance"]
-    pin_confirmation = input("Enter your account PIN: ")
+    pin_confirmation = getpass.getpass("Enter your account PIN: ")
     if pin_confirmation != user_database[user_phone]["pin"]:
         print("Incorrect PIN. BALANCE CHECK FAILED!")
         return
     else:
         print(f"Your available balance is: GHS {balance}.")
 
-
+#PIN CHANGE
 def change_pin():
     global user_database
     user = current_user_phone
-    print("----------CHANGE PIN-----------")
-    old_pin = input("Enter your current PIN: ")
+    print("\n----------CHANGE PIN-----------")
+    old_pin = getpass.getpass("Enter your current PIN: ")
     if old_pin != user_database[user]["pin"]:
         print("Incorrect PIN. PIN CHANGE CANCELLED!")
         return
@@ -190,7 +195,7 @@ def change_pin():
         if not confirm_pin(new_pin):
             print("New PIN must be 4-digits. Please try again.")
             continue
-        confirm_new_pin = input("Confirm your New PIN: ")
+        confirm_new_pin = getpass.getpass("Confirm your New PIN: ")
         if confirm_new_pin != new_pin:
             print("PIN does not match. Please try again.")
             continue
@@ -199,7 +204,7 @@ def change_pin():
     print("\n======PIN CHANGE SUCCESSFUL======")
     print("Your New PIN has been upgraded.")        
             
-
+#MAIN MENU
 def main_menu():
     while True:
         print("\n-----------WELCOME TO NOLAP PAY(*1145#)-----------")
@@ -210,7 +215,7 @@ def main_menu():
         print("5. Change PIN")
         print("0. Exit")
 
-        choice = input("Enter your choice: ")
+        choice = input("\nEnter your choice: ")
         if choice == "1":
             transfer_money()
         elif choice == "2":
@@ -222,7 +227,7 @@ def main_menu():
         elif choice == "5":
             change_pin()
         elif choice == "0":
-            print("\nThank you for using NoLAP pay. Goodbye and Have a great day(i.e That's if you are not)!")
+            print("\nThank you for using NoLAP PAY. Goodbye and Have a great day(i.e That's if you are not)!")
             break
         else:
             print("Invalid choice. Please enter a number from 0 to 5.")
@@ -259,7 +264,7 @@ def create_account():
         return 
 
 
-#MAIN MENU
+#LOGIN
 def login():
     global current_user_phone
     print("\n---------WELCOME TO NOLAP PAY----------")
@@ -280,16 +285,17 @@ def login():
                 print("Please try loggin in again.")
                 continue
     while True:
-        pin = input("Enter your 4-digit PIN: ")
+        pin = getpass.getpass("Enter your 4-digit PIN: ")
         if pin == user_database[phone]["pin"]:
             global current_user_phone
             current_user_phone = phone
             print(f"Login successfull, Welcome, {phone}!")
-            exit()
             main_menu()
+            return
         else:
             print("Invalid PIN. Please try again.")
 
+login()
            
 
 
