@@ -60,3 +60,19 @@ It lets users create accounts, log in, send money, withdraw or deposit cash, buy
 
 ---
 
+## 🧰 What I Used
+
+- **Python 3.x**
+- Built-in libraries:
+  - `getpass` (for hiding PIN input)
+  - `random` (for generating withdrawal tokens)
+- Concepts used:
+  - Functions
+  - Loops
+  - Conditionals
+  - Dictionaries
+  - Error handling
+
+---
+
+
