@@ -34,4 +34,19 @@ It lets users create accounts, log in, send money, withdraw or deposit cash, buy
 
 ---
 
+## 🧠 How It Works
+
+1. Run the program in your terminal.  
+2. Enter your 10-digit phone number.  
+3. If your number exists → log in with your PIN.  
+4. If not → create a new account.  
+5. After logging in, you’ll see a main menu with:
+   - Transfer Money  
+   - Buy Airtime  
+   - Withdraw & Deposit  
+   - Check Balance  
+   - Change PIN  
+   - Exit  
+
+---
 
