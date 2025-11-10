@@ -1,3 +1,6 @@
+
+---
+
 ````markdown
 # 💳 NOLAP PAY — Mobile Money Simulation System (Python)
 
@@ -78,19 +81,23 @@ It lets users create accounts, log in, send money, withdraw or deposit cash, buy
 
 ## ▶️ How to Run
 
-1. Clone this project:
-   ```bash
-   git clone https://github.com/<lordaria-ai>/NOLAP-PAY.git
-   cd NOLAP-PAY
+To get this project running on your computer:
+
+### Step 1: Clone this repository
+```bash
+git clone https://github.com/<your-username>/NOLAP-PAY.git
+cd NOLAP-PAY
 ````
 
-2. Run the Python file:
+### Step 2: Run the Python file
 
-   ```bash
-   python nolap_pay.py
-   ```
+```bash
+python nolap_pay.py
+```
 
-3. Follow the instructions on screen.
+### Step 3: Follow the on-screen instructions
+
+You’ll be able to log in, create accounts, transfer money, buy airtime, check balances, and more.
 
 ---
 
@@ -118,7 +125,7 @@ Login successful, Welcome, 0543402157!
 
 **Lordaria Azumah**
 Final Bootcamp Project — Python Programming
-GitHub: [https://github.com/<lordaria-ai>](https://github.com/<lordaria-ai>)
+GitHub: [https://github.com/<your-username>](https://github.com/<your-username>)
 
 ---
 
@@ -133,17 +140,20 @@ You can use or modify it for learning purposes.
 
 This project was created to show my understanding of Python — especially using functions, loops, conditionals, and data structures to build something real and useful.
 
+
 ---
 
 ### ✅ What to Do Next:
 1. Open your **project folder** in VS Code.  
 2. Create a new file called **`README.md`**.  
 3. Paste **everything above** into it.  
-4. Replace `lordaria-ai` with your actual GitHub username.  
+4. Replace `<your-username>` with your actual GitHub username.  
 5. Save the file.  
 6. Commit and push to GitHub:
    ```bash
    git add README.md
    git commit -m "Added project README"
    git push
+````
 
+Would you like me to write a short **GitHub project description + tags** (for your repo “About” section) too? It’ll make your project look more polished when people visit your repo.
