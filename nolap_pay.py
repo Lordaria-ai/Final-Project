@@ -197,10 +197,20 @@ def change_pin():
         break
     user_database[user]["pin"] = new_pin
     print("\n======PIN CHANGE SUCCESSFUL======")
-    print("Your new PIN has been upgraded.")        
+    print("Your New PIN has been upgraded.")        
             
 
+def main_menu():
+    while True:
+        print("\n-----------WELCOME TO NOLAP PAY(*1145#)-----------")
+        print("1. Transfer Money")
+        print("2. Buy Airtime (Self)")
+        print("3. Withdraw & Deposit")
+        print("4. Check Balance")
+        print("5. Change PIN")
+        print("0. Exit")
 
+        
         
 
 #CREATE ACCOUNT
