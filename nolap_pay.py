@@ -155,20 +155,20 @@ def withdrawal_and_deposit():
                     print("Invalid amount or number format. Please try again.")
             print("-------------CONFIRMATION-------------")
             print(f"\nDeposit GHS {amount} into your account.")
-            user_balance[user_phone]["balance"] += amount
+            user_phone[user_phone]["balance"] += amount
             print("\n=======DEPOSIT SUCCESSFUL=======")
             print(f"You have successfully deposited GHS {amount} into your account.")
             print(f"Your new balance is: GHS {user_database[user_phone]["balance"]}.")
             return
-                    else:
-                        print("Invalid choice. Please try again.")
+        else:
+            print("Invalid choice. Please try again.")
 
 
 def check_balance():
     global user_database
     user_phone = current_user_phone
     print("-----------CHECK BALANCE-----------")
-    balance = user_database[user]["balance"]
+    balance = user_database[user_phone]["balance"]
     pin_confirmation = input("Enter your account PIN: ")
     if pin_confirmation != user_database[user_phone]["pin"]:
         print("Incorrect PIN. BALANCE CHECK FAILED!")
@@ -179,7 +179,7 @@ def check_balance():
 
 def change_pin():
     global user_database
-    user = current_user_database
+    user = current_user_phone
     print("----------CHANGE PIN-----------")
     old_pin = input("Enter your current PIN: ")
     if old_pin != user_database[user]["pin"]:
@@ -210,6 +210,23 @@ def main_menu():
         print("5. Change PIN")
         print("0. Exit")
 
+        choice = input("Enter your choice: ")
+        if choice == "1":
+            transfer_money()
+        elif choice == "2":
+            buy_airtime()
+        elif choice == "3":
+            withdrawal_and_deposit()
+        elif choice == "4":
+            check_balance()
+        elif choice == "5":
+            change_pin()
+        elif choice == "0":
+            print("\nThank you for using NoLAP pay. Goodbye and Have a great day(i.e That's if you are not)!")
+            break
+        else:
+            print("Invalid choice. Please enter a number from 0 to 5.")
+
         
         
 
@@ -235,7 +252,6 @@ def create_account():
         if pin != pin_confirmation:
             print("PINs do not match. Please try again.")
             continue
-            break
     
         user_database[phone] = {"pin": pin, "balance": 0.00}
         print(f"Account created successfully for {phone}. You can log in now.")
@@ -270,9 +286,10 @@ def login():
             current_user_phone = phone
             print(f"Login successfull, Welcome, {phone}!")
             exit()
+            main_menu()
         else:
             print("Invalid PIN. Please try again.")
-login()
+
            
 
 
