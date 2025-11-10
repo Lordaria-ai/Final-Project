@@ -76,3 +76,82 @@ It lets users create accounts, log in, send money, withdraw or deposit cash, buy
 ---
 
 
+## ▶️ How to Run
+
+1. Clone this project:
+   ```bash
+   git clone https://github.com/<lordaria-ai>/NOLAP-PAY.git
+   cd NOLAP-PAY
+
+
+````
+
+### Step 2: Run the Python file
+
+```bash
+python nolap_pay.py
+```
+
+### Step 3: Follow the on-screen instructions
+
+You’ll be able to log in, create accounts, transfer money, buy airtime, check balances, and more.
+
+---
+
+## 💻 Example
+
+```
+---------WELCOME TO NOLAP PAY----------
+--------------LOGIN PAGE---------------
+Enter your phone number(10 digits): 0543402157
+Enter your 4-digit PIN: ****
+Login successful, Welcome, 0543402157!
+
+-----------WELCOME TO NOLAP PAY(*1145#)-----------
+1. Transfer Money
+2. Buy Airtime (Self)
+3. Withdraw & Deposit
+4. Check Balance
+5. Change PIN
+0. Exit
+```
+
+---
+
+## 👩🏽‍💻 Author
+
+**Lordaria Etornam Azumah**
+Final Bootcamp Project — Python Programming
+GitHub: [https://github.com/<lordaria-ai>](https://github.com/<lordaria-ai>)
+
+---
+
+## 📜 License
+
+Open source under the **MIT License**.
+You can use or modify it for learning purposes.
+
+---
+
+## 💬 Note
+
+This project was created to show my understanding of Python — especially using functions, loops, conditionals, and data structures to build something real and useful.
+
+````
+
+---
+
+### ✅ What to Do Next:
+1. Open your **project folder** in VS Code.  
+2. Create a new file called **`README.md`**.  
+3. Paste **everything above** into it.  
+4. Replace `lordaria-ai` with your actual GitHub username.  
+5. Save the file.  
+6. Commit and push to GitHub:
+   ```bash
+   git add README.md
+   git commit -m "Added project README"
+   git push
+````
+
+
