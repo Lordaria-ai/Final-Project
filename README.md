@@ -153,5 +153,3 @@ This project was created to show my understanding of Python — especially using
    git add README.md
    git commit -m "Added project README"
    git push
-````
-
