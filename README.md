@@ -140,6 +140,7 @@ You can use or modify it for learning purposes.
 
 This project was created to show my understanding of Python — especially using functions, loops, conditionals, and data structures to build something real and useful.
 
+````
 
 ---
 
