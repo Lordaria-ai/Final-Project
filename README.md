@@ -141,15 +141,3 @@ This project was created to show my understanding of Python — especially using
 
 
 ---
-
-### ✅ What to Do Next:
-1. Open your **project folder** in VS Code.  
-2. Create a new file called **`README.md`**.  
-3. Paste **everything above** into it.  
-4. Replace `lordaria-ai` with your actual GitHub username.  
-5. Save the file.  
-6. Commit and push to GitHub:
-   ```bash
-   git add README.md
-   git commit -m "Added project README"
-   git push
