@@ -126,12 +126,6 @@ Login successful, Welcome, 0543402157!
 Final Bootcamp Project — Python Programming
 GitHub: [https://github.com/Lordaria-ai](https://github.com/Lordaria-ai)
 
----
-
-## 📜 License
-
-Open source under the **MIT License**.
-You can use or modify it for learning purposes.
 
 ---
 
